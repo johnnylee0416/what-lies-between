@@ -205,12 +205,12 @@ details summary{cursor:pointer;min-height:28px}
 /* ===== 主辦人設定：每位玩家的結果都會寄一份到這個信箱 ===== */
 const CONFIG = { hostEmail: "johnny930416@gmail.com" };
 /* ===== 圖片位置：把圖檔放進 images 資料夾，檔名照下面即可（找不到圖時會自動用內建版本）=====
-   封面主視覺：images/main.jpg
+   封面主視覺：images/winter.jpg
    結果圖：images/result-A.png、result-B.png、result-C.png、result-D.png
            雙重特質：result-AB.png、result-AC.png … （字母依 A→D 排序）
            多面向理解者：result-MULTI.png */
 const IMAGES = {
-  cover: "images/main",             // 封面主視覺：images/main.jpg（也會嘗試 .png / .jpeg / .webp）
+  cover: "images/winter",           // 封面主視覺：images/winter.jpg（也會嘗試 .png / .jpeg / .webp）
   result: key => `images/result-${key}`  // 會依序嘗試 .png / .jpg / .jpeg / .webp
 };
 const EXTS=[".jpg",".png",".jpeg",".webp",".JPG",".PNG"];
@@ -334,7 +334,7 @@ const isMail=m=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m||"");
 let pending=-1,resultImg=null,nick="",mail="",i=0,picks=[],typingT=0,lastCard=null,lastResult=null;
 const show=id=>{["sCover","sIntro","sNick","sQ","sEnd"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)};
 
-loadFirst($("poster"),IMAGES.cover,EXTS,()=>loadFirst($("poster"),"images/cover",EXTS,()=>{$("poster").hidden=true;$("coverFallback").hidden=false}));
+loadFirst($("poster"),IMAGES.cover,EXTS,()=>loadFirst($("poster"),"images/main",EXTS,()=>{$("poster").hidden=true;$("coverFallback").hidden=false}));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
 const isWeb=/^https?:$/.test(location.protocol);
