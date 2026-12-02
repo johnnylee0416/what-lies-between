@@ -1,0 +1,14 @@
+把圖片放進這個 images 資料夾，檔名照下面取，網頁就會自動換上：
+
+封面海報：cover.jpg
+
+結果圖：
+  result-A.png（細節觀察者）
+  result-B.png（情緒感知者）
+  result-C.png（理性解讀者）
+  result-D.png（多角度思考者）
+  雙重特質：result-AB.png、result-AC.png、result-AD.png、result-BC.png、result-BD.png、result-CD.png
+  多面向理解者：result-MULTI.png
+
+沒放的圖，網頁會自動使用內建的結果圖（內建版會顯示玩家暱稱）。
+若檔名或格式不同（例如 .jpg），可修改 index.html 裡的 IMAGES 設定。
